@@ -1,0 +1,26 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Variables d'environnement (ne pas commit les secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# Node modules
+node_modules/
+package-lock.json
+
+# Build
+dist/
+build/
+
+# Fichiers temporaires
+*.tmp
+*.temp

@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/init", "destination": "/api/init.js" },
+    { "source": "/api/auth/login", "destination": "/api/auth/simple-login.js" },
+    { "source": "/api/auth/refresh", "destination": "/api/auth/refresh.js" },
+    { "source": "/api/unlock-account", "destination": "/api/unlock-account.js" },
+    { "source": "/api/products", "destination": "/api/products.js" },
+    { "source": "/api/products/:id", "destination": "/api/products/[id].js" },
+    { "source": "/api/export-all-products", "destination": "/api/export-all-products.js" },
+    { "source": "/api/farms", "destination": "/api/farms.js" },
+    { "source": "/api/categories", "destination": "/api/categories.js" },
+    { "source": "/api/socials", "destination": "/api/socials.js" },
+    { "source": "/api/cart_services", "destination": "/api/cart_services.js" },
+    { "source": "/api/db/:path*", "destination": "/api/db/[...path].js" },
+      { "source": "/api/events", "destination": "/api/events.js" },
+      { "source": "/api/promos", "destination": "/api/promos.js" },
+      { "source": "/api/promos/:id", "destination": "/api/promos/[id].js" },
+      { "source": "/api/settings/:key", "destination": "/api/settings/[key].js" },
+      { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
+

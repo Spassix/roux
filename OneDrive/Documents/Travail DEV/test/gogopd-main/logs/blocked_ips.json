@@ -1,0 +1,8 @@
+{
+    "::1": {
+        "blocked_at": "2025-11-26 14:54:03",
+        "expires_at": "2025-11-26 15:54:03",
+        "permanent": false,
+        "reason": "Trop de tentatives de copie\/inspection"
+    }
+}

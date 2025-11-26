@@ -1,0 +1,59 @@
+# Fichiers de configuration sensibles
+.env
+config.php.local
+config.local.php
+
+# Fichiers de création d'admin (à supprimer après utilisation)
+create_admin.php
+admin/create_admin.php
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+error_log
+access_log
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Node modules (si vous utilisez npm)
+node_modules/
+
+# Fichiers de test et debug
+test_*.php
+fix_*.php
+debug*.php
+check_*.php
+diagnostic*.php
+*_simple.php
+
+# Fichiers de déploiement
+*.bat

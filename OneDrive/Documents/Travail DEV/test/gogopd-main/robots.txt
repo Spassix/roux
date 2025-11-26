@@ -1,0 +1,34 @@
+# robots.txt pour GoGoPD
+# Bloque l'indexation des zones sensibles
+
+User-agent: *
+# Autoriser l'indexation de la boutique publique
+Allow: /shop/
+Allow: /index.php
+Allow: /
+
+# Bloquer les zones sensibles
+Disallow: /admin/
+Disallow: /api/
+Disallow: /logs/
+Disallow: /data/
+Disallow: /scripts/
+Disallow: /*.sql$
+Disallow: /*.md$
+Disallow: /config.php
+Disallow: /*.env$
+
+# Bloque les bots agressifs
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Sitemap (à créer si nécessaire)
+# Sitemap: https://votre-domaine.com/sitemap.xml
+
+

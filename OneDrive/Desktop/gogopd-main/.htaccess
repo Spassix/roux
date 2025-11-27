@@ -1,0 +1,11 @@
+# Protection des fichiers sensibles
+Options -Indexes
+
+# Bloquer l'accès à create_admin.php en production
+# Décommentez les lignes suivantes après avoir créé votre compte admin
+# <FilesMatch "^(create_admin\.php|install\.php)$">
+#     Order allow,deny
+#     Deny from all
+# </FilesMatch>
+
+

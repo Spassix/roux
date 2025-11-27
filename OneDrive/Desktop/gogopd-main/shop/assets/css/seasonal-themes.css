@@ -1,0 +1,1017 @@
+/* ============================================
+   SYSTÈME D'ÉVÉNEMENTS SAISONNIERS - CSS
+   ============================================ */
+
+/* Prévention du scroll infini */
+html, body {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: auto !important;
+}
+
+/* Conteneur principal pour éviter le débordement */
+body > * {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/* Tous les éléments position: fixed doivent respecter la largeur ET la hauteur */
+[class*="snowflake"],
+[class*="bat"],
+[class*="heart"],
+[class*="petal"],
+[class*="egg"],
+[class*="confetti"],
+[class*="firework"],
+[class*="star"],
+[class*="shooting"],
+[class*="pumpkin"],
+[class*="rose"],
+[class*="bunny"] {
+    max-width: 100vw;
+    max-height: 100vh;
+    left: clamp(0px, var(--x-pos, 0), calc(100vw - 50px));
+    top: clamp(-50px, var(--y-pos, 0), calc(100vh + 50px));
+    will-change: transform, opacity;
+}
+
+/* Variables CSS communes */
+:root {
+    --seasonal-transition: all 0.3s ease;
+}
+
+/* Z-index constants */
+:root {
+    --z-nav: 10000;
+    --z-garland: 9999;
+    --z-bulbs: 9998;
+    --z-effects: 9997;
+}
+
+/* Perspective 3D globale */
+body.seasonal-noel,
+body.seasonal-halloween,
+body.seasonal-saint-valentin,
+body.seasonal-paques,
+body.seasonal-nouvel-an {
+    perspective: 1000px;
+}
+
+/* ============================================
+   NOËL - Thème Rouge, Vert, Or
+   ============================================ */
+
+body.seasonal-noel {
+    --primary-color: #dc2626;
+    --secondary-color: #16a34a;
+    --accent-color: #fbbf24;
+    --text-color: #fff;
+}
+
+body.seasonal-noel .neon-border {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5),
+                0 0 40px rgba(22, 163, 74, 0.3),
+                0 0 60px rgba(251, 191, 36, 0.2);
+}
+
+/* Guirlande de Noël - Plus réaliste */
+.christmas-garland {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 30px;
+    z-index: var(--z-garland);
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.christmas-garland svg {
+    width: 100%;
+    height: 100%;
+}
+
+.christmas-garland path {
+    stroke: #16a34a;
+    stroke-width: 5;
+    fill: none;
+    filter: drop-shadow(0 2px 6px rgba(22, 163, 74, 0.6));
+    animation: garland-glow 3s ease-in-out infinite alternate;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes garland-glow {
+    0% { 
+        stroke: #16a34a;
+        stroke-width: 5;
+        filter: drop-shadow(0 2px 6px rgba(22, 163, 74, 0.6));
+    }
+    50% {
+        stroke: #15803d;
+        stroke-width: 5.5;
+        filter: drop-shadow(0 3px 8px rgba(21, 128, 61, 0.7));
+    }
+    100% { 
+        stroke: #22c55e;
+        stroke-width: 6;
+        filter: drop-shadow(0 4px 10px rgba(34, 197, 94, 0.9));
+    }
+}
+
+/* Bulbes de Noël - Transparents avec flou */
+.christmas-bulbs {
+    position: fixed;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 35px;
+    z-index: var(--z-bulbs);
+    pointer-events: none;
+    overflow: visible;
+}
+
+.christmas-bulb {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    animation: bulb-flicker 1.5s ease-in-out infinite;
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px currentColor, 
+                0 0 40px currentColor,
+                0 0 60px currentColor,
+                0 4px 8px rgba(0, 0, 0, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform-style: preserve-3d;
+    filter: brightness(1.3);
+}
+
+@keyframes bulb-flicker {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1) translateZ(0);
+        filter: brightness(1.2) drop-shadow(0 0 15px currentColor);
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.1) translateZ(10px);
+        filter: brightness(1.5) drop-shadow(0 0 25px currentColor);
+    }
+}
+
+.christmas-bulb.red { 
+    background: radial-gradient(circle at 30% 30%, #ff4444, #dc2626);
+    color: #dc2626;
+}
+.christmas-bulb.green { 
+    background: radial-gradient(circle at 30% 30%, #44ff44, #16a34a);
+    color: #16a34a;
+}
+.christmas-bulb.gold { 
+    background: radial-gradient(circle at 30% 30%, #ffd700, #fbbf24);
+    color: #fbbf24;
+}
+.christmas-bulb.blue { 
+    background: radial-gradient(circle at 30% 30%, #4488ff, #2563eb);
+    color: #2563eb;
+}
+
+/* Flocons de neige - Améliorés et plus réalistes */
+.snowflake {
+    position: fixed;
+    color: #fff;
+    font-size: 1.25rem;
+    font-family: Arial, sans-serif;
+    opacity: 0.8;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8),
+                 0 0 15px rgba(255, 255, 255, 0.6),
+                 0 0 25px rgba(255, 255, 255, 0.4),
+                 0 2px 4px rgba(0, 0, 0, 0.3);
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: snowfall linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.5)) 
+            blur(0.5px);
+    max-height: 100vh;
+    top: -20px;
+    font-weight: 300;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.9;
+        transform: translateY(5vh) translateX(calc(var(--x-offset, 0px) * 0.2)) rotate(30deg) scale(1);
+    }
+    20% {
+        transform: translateY(20vh) translateX(calc(var(--x-offset, 0px) * 0.6)) rotate(90deg) scale(1.05);
+    }
+    50% {
+        transform: translateY(50vh) translateX(calc(var(--x-offset, 0px) * 1.2)) rotate(180deg) scale(1.1);
+        opacity: 0.9;
+    }
+    80% {
+        transform: translateY(75vh) translateX(calc(var(--x-offset, 0px) * 1.8)) rotate(270deg) scale(1.05);
+        opacity: 0.7;
+    }
+    95% {
+        opacity: 0.5;
+        transform: translateY(80vh) translateX(calc(var(--x-offset, 0px) * 2)) rotate(330deg) scale(1);
+    }
+    100% {
+        transform: translateY(calc(80vh + 30px)) translateX(calc(var(--x-offset, 0px) * 2.2)) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Étoiles scintillantes */
+.star {
+    position: fixed;
+    color: #fbbf24;
+    font-size: 1.25rem;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: twinkle 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
+}
+
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(0.8) rotate(0deg);
+        filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.3));
+    }
+    50% { 
+        opacity: 0.6; 
+        transform: scale(1.1) rotate(180deg);
+        filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+    }
+}
+
+/* ============================================
+   HALLOWEEN - Thème Orange, Noir, Jaune
+   ============================================ */
+
+body.seasonal-halloween {
+    --primary-color: #ea580c;
+    --secondary-color: #000;
+    --accent-color: #eab308;
+    --text-color: #fff;
+}
+
+body.seasonal-halloween .neon-border {
+    box-shadow: 0 0 20px rgba(234, 88, 12, 0.5),
+                0 0 40px rgba(0, 0, 0, 0.8),
+                0 0 60px rgba(234, 179, 8, 0.3);
+}
+
+/* Chauves-souris - Style professionnel */
+.bat {
+    position: fixed;
+    color: #1a1a1a;
+    font-size: 1.75rem;
+    opacity: 0.8;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: bat-fly 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)) 
+            drop-shadow(0 0 8px rgba(234, 88, 12, 0.3));
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9),
+                 0 0 10px rgba(0, 0, 0, 0.5);
+    max-height: 80vh;
+    top: -50px;
+}
+
+@keyframes bat-fly {
+    0% {
+        transform: translateX(-100px) translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateX(25vw) translateY(-30px) rotate(15deg) scale(1.05);
+    }
+    50% {
+        transform: translateX(50vw) translateY(-60px) rotate(180deg) scale(1.1);
+    }
+    75% {
+        transform: translateX(75vw) translateY(-40px) rotate(270deg) scale(1.05);
+    }
+    90% {
+        opacity: 0.7;
+        transform: translateX(calc(100vw - 50px)) translateY(-30px) rotate(360deg) scale(1);
+    }
+    100% {
+        transform: translateX(100vw) translateY(-20px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Feuilles mortes qui tombent - Style professionnel */
+.falling-leaf {
+    position: fixed;
+    font-size: 1.75rem;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: leaf-fall 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5))
+            drop-shadow(0 0 8px rgba(234, 88, 12, 0.2));
+    opacity: 0.75;
+    max-height: 80vh;
+    top: -30px;
+}
+
+@keyframes leaf-fall {
+    0% {
+        transform: translateY(-30px) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    8% {
+        opacity: 0.75;
+        transform: translateY(8vh) translateX(8px) rotate(30deg) scale(1);
+    }
+    25% {
+        transform: translateY(25vh) translateX(15px) rotate(90deg) scale(1.05);
+    }
+    50% {
+        transform: translateY(50vh) translateX(25px) rotate(180deg) scale(1.1);
+        opacity: 0.75;
+    }
+    75% {
+        transform: translateY(70vh) translateX(35px) rotate(270deg) scale(1.05);
+        opacity: 0.6;
+    }
+    92% {
+        opacity: 0.4;
+        transform: translateY(80vh) translateX(40px) rotate(330deg) scale(1);
+    }
+    100% {
+        transform: translateY(calc(80vh + 30px)) translateX(45px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Citrouilles - Style professionnel */
+.pumpkin {
+    position: fixed;
+    font-size: 3.5rem;
+    opacity: 0.85;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: pumpkin-bounce 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.7))
+            drop-shadow(0 0 15px rgba(234, 88, 12, 0.4));
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9),
+                 0 0 12px rgba(234, 88, 12, 0.3);
+    transform-style: preserve-3d;
+    max-height: calc(100vh - 100px);
+    bottom: clamp(60px, var(--pumpkin-bottom, 30px), calc(100vh - 150px));
+}
+
+@keyframes pumpkin-bounce {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg) scale(1);
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.7))
+                drop-shadow(0 0 15px rgba(234, 88, 12, 0.4));
+    }
+    25% {
+        transform: translateY(-8px) rotate(-3deg) scale(1.02);
+    }
+    50% { 
+        transform: translateY(-12px) rotate(5deg) scale(1.05);
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.8))
+                drop-shadow(0 0 20px rgba(234, 88, 12, 0.5));
+    }
+    75% {
+        transform: translateY(-8px) rotate(-3deg) scale(1.02);
+    }
+}
+
+/* ============================================
+   SAINT-VALENTIN - Thème Rose, Rouge, Blanc
+   ============================================ */
+
+body.seasonal-saint-valentin {
+    --primary-color: #ec4899;
+    --secondary-color: #dc2626;
+    --accent-color: #fff;
+    --text-color: #fff;
+}
+
+body.seasonal-saint-valentin .neon-border {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.5),
+                0 0 40px rgba(220, 38, 38, 0.3),
+                0 0 60px rgba(255, 255, 255, 0.2);
+}
+
+/* Cœurs flottants - Commencent en haut */
+.heart {
+    position: fixed;
+    color: #ec4899;
+    font-size: 2rem;
+    opacity: 0.6;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: heart-float 10s ease-in-out infinite;
+    filter: drop-shadow(0 3px 6px rgba(236, 72, 153, 0.5));
+    text-shadow: 0 0 12px rgba(236, 72, 153, 0.6);
+    transform-style: preserve-3d;
+    max-height: 80vh;
+    top: -50px;
+}
+
+@keyframes heart-float {
+    0% {
+        transform: translateY(-50px) translateX(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+        transform: translateY(10vh) translateX(0) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(40vh) translateX(20px) rotate(180deg) scale(1.05);
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.4;
+        transform: translateY(70vh) translateX(30px) rotate(360deg) scale(1);
+    }
+    100% {
+        transform: translateY(calc(80vh + 50px)) translateX(30px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Pétales de rose - Commencent en haut */
+.rose-petal {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+    background: linear-gradient(135deg, #ec4899 0%, #f472b6 50%, #fbbf24 100%);
+    border-radius: 50% 0 50% 0;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: petal-fall 7s linear infinite;
+    box-shadow: 0 2px 4px rgba(236, 72, 153, 0.4);
+    filter: drop-shadow(0 2px 4px rgba(236, 72, 153, 0.3));
+    max-height: 80vh;
+    top: -20px;
+}
+
+@keyframes petal-fall {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(40vh) translateX(40px) rotate(180deg) scale(1);
+        opacity: 0.7;
+    }
+    95% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(80vh) translateX(60px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Roses - Positionnées en haut */
+.rose {
+    position: fixed;
+    font-size: 2.5rem;
+    opacity: 0.7;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: rose-sway 4s ease-in-out infinite;
+    filter: drop-shadow(0 3px 6px rgba(236, 72, 153, 0.5));
+    text-shadow: 0 0 8px rgba(236, 72, 153, 0.6);
+    top: 100px;
+    max-height: calc(100vh - 200px);
+}
+
+@keyframes rose-sway {
+    0%, 100% { 
+        transform: rotate(-6deg) scale(1);
+        filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.6))
+                drop-shadow(0 0 12px rgba(236, 72, 153, 0.3));
+    }
+    25% {
+        transform: rotate(-3deg) scale(1.03);
+    }
+    50% { 
+        transform: rotate(6deg) scale(1.08);
+        filter: drop-shadow(0 6px 12px rgba(236, 72, 153, 0.8))
+                drop-shadow(0 0 18px rgba(236, 72, 153, 0.5));
+    }
+    75% {
+        transform: rotate(3deg) scale(1.03);
+    }
+}
+
+/* ============================================
+   PÂQUES - Thème Vert, Jaune, Rose
+   ============================================ */
+
+body.seasonal-paques {
+    --primary-color: #16a34a;
+    --secondary-color: #eab308;
+    --accent-color: #f472b6;
+    --text-color: #fff;
+}
+
+body.seasonal-paques .neon-border {
+    box-shadow: 0 0 20px rgba(22, 163, 74, 0.5),
+                0 0 40px rgba(234, 179, 8, 0.3),
+                0 0 60px rgba(244, 114, 182, 0.2);
+}
+
+/* Œufs de Pâques - Limités pour éviter le scroll */
+.easter-egg {
+    position: fixed;
+    width: 35px;
+    height: 48px;
+    opacity: 0.7;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: egg-bounce 3s ease-in-out infinite;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3),
+                0 0 12px currentColor;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    max-height: calc(100vh - 60px);
+    top: clamp(0px, var(--egg-top, 0), calc(100vh - 100px));
+}
+
+.easter-egg.green { 
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 15px #16a34a;
+}
+.easter-egg.yellow { 
+    background: linear-gradient(135deg, #fbbf24, #eab308);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 15px #eab308;
+}
+.easter-egg.pink { 
+    background: linear-gradient(135deg, #f9a8d4, #f472b6);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 15px #f472b6;
+}
+.easter-egg.blue { 
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 15px #3b82f6;
+}
+
+@keyframes egg-bounce {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% { 
+        transform: translateY(-20px) rotate(8deg) scale(1.05);
+    }
+    50% { 
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    75% { 
+        transform: translateY(-15px) rotate(-8deg) scale(1.05);
+    }
+}
+
+/* Lapin de Pâques - Limité pour éviter le scroll */
+.bunny {
+    position: fixed;
+    font-size: 3rem;
+    opacity: 0.7;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: bunny-hop 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    max-height: 100vh;
+    bottom: clamp(60px, var(--bunny-bottom, 100px), calc(100vh - 100px));
+    right: clamp(20px, var(--bunny-right, 40px), calc(100vw - 100px));
+}
+
+@keyframes bunny-hop {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% { 
+        transform: translateY(-25px) rotate(-12deg) scale(1.05);
+    }
+    50% { 
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    75% { 
+        transform: translateY(-20px) rotate(12deg) scale(1.05);
+    }
+}
+
+/* Herbe - Corrigée pour éviter le scroll infini */
+.grass {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 60px;
+    max-height: 60px;
+    background: linear-gradient(to top, #16a34a, #22c55e);
+    clip-path: polygon(
+        0% 100%, 2% 90%, 4% 95%, 6% 85%, 8% 92%, 10% 88%,
+        12% 93%, 14% 87%, 16% 91%, 18% 89%, 20% 94%,
+        22% 86%, 24% 92%, 26% 88%, 28% 90%, 30% 95%,
+        32% 87%, 34% 91%, 36% 89%, 38% 93%, 40% 88%,
+        42% 92%, 44% 90%, 46% 94%, 48% 87%, 50% 91%,
+        52% 89%, 54% 93%, 56% 88%, 58% 92%, 60% 90%,
+        62% 94%, 64% 87%, 66% 91%, 68% 89%, 70% 93%,
+        72% 88%, 74% 92%, 76% 90%, 78% 94%, 80% 87%,
+        82% 91%, 84% 89%, 86% 93%, 88% 88%, 90% 92%,
+        92% 90%, 94% 94%, 96% 87%, 98% 91%, 100% 100%
+    );
+    z-index: var(--z-effects);
+    pointer-events: none;
+    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.3));
+    overflow: hidden;
+}
+
+/* ============================================
+   NOUVEL AN - Thème Bleu, Violet, Or
+   ============================================ */
+
+body.seasonal-nouvel-an {
+    --primary-color: #2563eb;
+    --secondary-color: #9333ea;
+    --accent-color: #fbbf24;
+    --text-color: #fff;
+}
+
+body.seasonal-nouvel-an .neon-border {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.5),
+                0 0 40px rgba(147, 51, 234, 0.3),
+                0 0 60px rgba(251, 191, 36, 0.2);
+}
+
+/* Feux d'artifice */
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: firework-explode 1.5s ease-out forwards;
+}
+
+.firework.blue { 
+    background: radial-gradient(circle, #60a5fa, #2563eb);
+    box-shadow: 0 0 20px #2563eb, 0 0 40px #2563eb;
+}
+.firework.purple { 
+    background: radial-gradient(circle, #a78bfa, #9333ea);
+    box-shadow: 0 0 20px #9333ea, 0 0 40px #9333ea;
+}
+.firework.gold { 
+    background: radial-gradient(circle, #fde047, #fbbf24);
+    box-shadow: 0 0 20px #fbbf24, 0 0 40px #fbbf24;
+}
+
+@keyframes firework-explode {
+    0% {
+        transform: scale(1) translateZ(0);
+        opacity: 0.9;
+        filter: brightness(1);
+    }
+    30% {
+        transform: scale(8) translateZ(30px);
+        opacity: 0.9;
+        filter: brightness(1.5);
+    }
+    60% {
+        transform: scale(20) translateZ(60px);
+        opacity: 0.6;
+        filter: brightness(1.2);
+    }
+    100% {
+        transform: scale(35) translateZ(100px);
+        opacity: 0;
+        filter: brightness(0.8);
+    }
+}
+
+/* Confettis - Commencent en haut, limités */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    opacity: 0.6;
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: confetti-fall 5s linear infinite;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+    max-height: 80vh;
+    top: -10px;
+}
+
+.confetti.blue { background: #2563eb; }
+.confetti.purple { background: #9333ea; }
+.confetti.gold { background: #fbbf24; }
+.confetti.red { background: #dc2626; }
+.confetti.green { background: #16a34a; }
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-10px) translateX(0) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(40vh) translateX(20px) rotate(180deg) scale(1);
+        opacity: 0.5;
+    }
+    95% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(80vh) translateX(40px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Étoiles filantes - Limitées pour éviter le scroll */
+.shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 30px;
+    opacity: 0.6;
+    background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+    user-select: none;
+    pointer-events: none;
+    z-index: var(--z-effects);
+    animation: star-shoot 2.5s linear infinite;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5),
+                0 0 12px rgba(255, 255, 255, 0.3);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+    max-height: 100vh;
+    top: -30px;
+}
+
+@keyframes star-shoot {
+    0% {
+        transform: translateX(-100px) translateY(0) rotate(45deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+        transform: translateX(0) translateY(0) rotate(45deg) scale(1);
+    }
+    90% {
+        opacity: 0.5;
+        transform: translateX(calc(100vw - 50px)) translateY(calc(100vh - 100px)) rotate(45deg) scale(1);
+    }
+    100% {
+        transform: translateX(100vw) translateY(calc(100vh - 50px)) rotate(45deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE & TELEGRAM MINI APP
+   ============================================ */
+
+/* Optimisations pour mobile et Telegram Mini App */
+@media (max-width: 768px) {
+    /* Guirlande et bulbes - Visibles mais optimisés */
+    .christmas-garland {
+        top: 60px;
+        height: 20px;
+    }
+    
+    .christmas-garland path {
+        stroke-width: 3;
+    }
+    
+    .christmas-bulbs {
+        top: 70px;
+        height: 28px;
+    }
+    
+    .christmas-bulb {
+        width: 22px;
+        height: 22px;
+        box-shadow: 0 0 10px currentColor, 
+                    0 0 20px currentColor,
+                    0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Flocons de neige - Plus visibles */
+    .snowflake {
+        font-size: 1.5rem;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.9),
+                     0 0 15px rgba(255, 255, 255, 0.6),
+                     0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Chauves-souris - Plus visibles */
+    .bat {
+        font-size: 1.75rem;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    }
+    
+    /* Cœurs - Plus visibles */
+    .heart {
+        font-size: 2.25rem;
+        filter: drop-shadow(0 3px 6px rgba(236, 72, 153, 0.7));
+        text-shadow: 0 0 12px rgba(236, 72, 153, 0.9);
+    }
+    
+    /* Citrouilles - Plus visibles */
+    .pumpkin {
+        font-size: 3.5rem;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.7));
+    }
+    
+    /* Roses - Plus visibles */
+    .rose {
+        font-size: 2.75rem;
+        filter: drop-shadow(0 3px 6px rgba(236, 72, 153, 0.6));
+    }
+    
+    /* Lapins - Plus visibles */
+    .bunny {
+        font-size: 3.5rem;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.6));
+    }
+    
+    /* Œufs de Pâques - Plus visibles */
+    .easter-egg {
+        width: 35px;
+        height: 48px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4),
+                    0 0 12px currentColor;
+    }
+    
+    /* Confettis - Plus visibles */
+    .confetti {
+        width: 10px;
+        height: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Étoiles filantes - Plus visibles */
+    .shooting-star {
+        width: 2px;
+        height: 35px;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.9),
+                    0 0 15px rgba(255, 255, 255, 0.6);
+    }
+    
+    /* Étoiles scintillantes - Plus visibles */
+    .star {
+        font-size: 1.5rem;
+        filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9));
+    }
+    
+    /* Pétales - Plus visibles */
+    .rose-petal {
+        width: 18px;
+        height: 18px;
+        box-shadow: 0 2px 4px rgba(236, 72, 153, 0.5);
+    }
+    
+    /* Toiles d'araignée - Plus visibles */
+    .spider-web {
+        width: 100px;
+        height: 100px;
+        border-width: 2px;
+        opacity: 0.7;
+    }
+    
+    /* Herbe - Plus visible */
+    .grass {
+        height: 50px;
+    }
+    
+    /* Feux d'artifice - Plus visibles */
+    .firework {
+        width: 5px;
+        height: 5px;
+    }
+}
+
+/* Optimisations spécifiques pour très petits écrans (Telegram Mini App) */
+@media (max-width: 480px) {
+    .christmas-garland {
+        top: 55px;
+        height: 18px;
+    }
+    
+    .christmas-bulbs {
+        top: 65px;
+        height: 24px;
+    }
+    
+    .christmas-bulb {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .snowflake {
+        font-size: 1.25rem;
+    }
+    
+    .bat {
+        font-size: 1.5rem;
+    }
+    
+    .heart {
+        font-size: 2rem;
+    }
+    
+    .pumpkin {
+        font-size: 3rem;
+    }
+    
+    .rose {
+        font-size: 2.5rem;
+    }
+    
+    .bunny {
+        font-size: 3rem;
+    }
+    
+    .easter-egg {
+        width: 30px;
+        height: 42px;
+    }
+    
+    .confetti {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .shooting-star {
+        width: 2px;
+        height: 30px;
+    }
+    
+    .star {
+        font-size: 1.25rem;
+    }
+    
+    .rose-petal {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .spider-web {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .grass {
+        height: 40px;
+    }
+}
+
+/* Réduire les animations sur les appareils avec préférence de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
